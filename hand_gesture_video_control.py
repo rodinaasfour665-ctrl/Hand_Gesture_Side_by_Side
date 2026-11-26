@@ -1,10 +1,3 @@
-"""Control a REAL local video using webcam hand gestures.
-
-Requires: pip install -r requirements.txt AND VLC desktop application.
-Run: python hand_gesture_video_control.py "path/to/video.mp4"
-Press Q in the camera window to quit.
-"""
-
 import argparse
 import time
 import urllib.request

@@ -1,35 +1,44 @@
 # Hand Gesture Video Control — Side-by-Side Interface
 
-This version displays **the real playing video on the left** and **your live webcam image on the right** in one desktop window. Hand landmark lines and the recognized gesture are drawn on the camera image, while a highlighted action bar describes what happened to the video. VLC handles real playback and audio.
+This project allows users to control video playback using hand gestures in real time.
 
-## Windows setup
+The application displays **the selected video on the left** and **the live webcam feed on the right** in a single desktop window. Hand landmarks, recognized gestures, and confidence scores are displayed on the camera feed, while VLC handles video playback and audio.
 
-1. Install [VLC desktop](https://www.videolan.org/vlc/) (64-bit VLC for 64-bit Python).
-2. Extract this ZIP to a folder and open Command Prompt/Terminal in that folder.
-3. Run `python -m pip install -r requirements.txt`.
-4. Copy an actual MP4 to the same folder and rename it `test.mp4`.
-5. Run `python hand_gesture_video_control.py "test.mp4"`.
-6. You should see **one window with two panels**. Allow webcam permission if necessary. Press `Esc` to quit.
+## Windows Setup
 
-## Actual actions
+1. Install [VLC Media Player](https://www.videolan.org/vlc/) (64-bit VLC for 64-bit Python).
+2. Open Command Prompt or Terminal in the project folder.
+3. Install the required libraries:
 
-| Pose | What happens to the video |
+   `python -m pip install -r requirements.txt`
+
+4. Run the application:
+
+   `python hand_gesture_video_control_clean.py`
+
+5. Select any video from your computer using the file selection dialog.
+6. The application will automatically play the selected video and open the webcam in a side-by-side interface.
+7. Use hand gestures to control the video. Press `Esc` to exit.
+
+**No specific video file or file name is required.**
+
+## Hand Gestures and Actions
+
+| Hand Gesture | Action |
 | --- | --- |
-| Open palm | Pause |
-| Closed fist | Play/resume |
-| Thumbs up | Increase VLC volume 10% |
-| Thumbs down | Decrease VLC volume 10% |
-| Victory / two fingers | Seek forward 10 seconds |
-| Pointing up | Seek backward 10 seconds |
+| Open Palm | Pause video |
+| Closed Fist | Play / Resume video |
+| Thumbs Up | Increase volume by 10 percentage points |
+| Thumbs Down | Decrease volume by 10 percentage points |
+| Victory / Two Fingers | Forward 10 seconds |
+| Pointing Up | Backward 10 seconds |
 
-Hold a gesture steady for approximately six camera frames; to repeat the same gesture, lower your hand and make it again. The label above the status line reports the *last executed action*. The camera shows landmarks, pose name, and confidence.
+Hold a gesture steady for approximately six consecutive camera frames. To repeat the same gesture, lower your hand and perform it again.
 
-## Notes
+## Technologies Used
 
-- First run downloads the MediaPipe gesture recognition model and needs internet.
-- Uses a pre-trained gesture model; no training dataset is needed.
-- Volume controls **the video in VLC**, not the system volume. It controls the local video opened by this app, not a browser tab.
-- On Windows the video is embedded into a native Tkinter panel via VLC `set_hwnd`, rather than starting a second video window.
-- The combined interface needs a real Windows/macOS/Linux desktop session and webcam; it cannot run as-is in Kaggle.
-- Close other programs using your webcam before launch. If no picture appears, try `--camera 1`.
-- If video is black but audio works, try switching VLC video output settings or check that VLC desktop and Python architectures match.
+- **MediaPipe:** Real-time hand landmark detection and gesture recognition.
+- **OpenCV:** Webcam capture and image processing.
+- **VLC:** Video playback and audio control.
+- **Tkinter:** Graphical user interface and video file selection.
+- **Pillow:** Displaying camera frames inside the interface.
